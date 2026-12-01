@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { site, home, sections, pages, homeQuick, redirects } from '../data/site.mjs';
+import { site, home, sections, pages, homeQuick, redirects, featured } from '../data/site.mjs';
 import { convertAll } from '../assets/fonts.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -157,6 +157,13 @@ function related(k) {
 <h2>다른 분류 인기 페이지</h2><div class="cards">${others.map((x) => card(x)).join('')}</div></section>`;
 }
 
+// 시즌 특집 배너: 미리보기 이모티콘까지 보여줘서 바로 클릭하게
+function seasonal(exclude) {
+  const ks = (featured?.items || []).filter((k) => pages[k] && k !== exclude);
+  if (!ks.length) return '';
+  return `<section class="season" aria-labelledby="season-h-${exclude || 'x'}"><h2 id="season-h-${exclude || 'x'}">${esc(featured.title)}</h2><div class="season-list">${ks.map((k) => `<a class="season-card" href="${pages[k].path}"><span class="season-i" aria-hidden="true">${esc(pages[k].icon)}</span><span class="season-t">${esc(pages[k].nav)}</span><span class="season-s">${esc(samplesOf(k, 4).map((x) => x.t).join(' '))}</span></a>`).join('')}</div></section>`;
+}
+
 // ── 페이지 본문 ─────────────────────────────────────
 function pageBody(k) {
   const p = pages[k];
@@ -171,6 +178,7 @@ ${groups.length >= 2 ? tocBar(groups.map((g) => [g.id, shortTitle(g.title)])) : 
 ${sections_(groups)}
 ${adSlot('bottom')}
 ${prevNext(k)}
+${seasonal(k)}
 ${about(p, p.nav)}
 ${related(k)}`;
 }
@@ -210,6 +218,7 @@ function hubBody(s) {
   return `${breadcrumb([[s.nav, s.path]])}
 <div class="intro"><h1>${esc(s.h1)}</h1><p class="lead">${esc(s.lead)} <span class="total">${sectionCount(s.key)}개</span></p></div>
 ${subnav(s.key, s.key)}
+${seasonal()}
 ${adSlot('top')}
 <section class="cats" aria-label="${esc(s.nav)} 카테고리"><div class="cards">${kids.map((k) => card(k)).join('')}</div></section>
 ${tocBar(kids.map((k) => [k, shortOf(pages[k])]))}
@@ -227,6 +236,7 @@ function homeBody() {
   return `<div class="intro hero"><h1>${esc(home.h1)}</h1><p class="lead">${esc(home.lead)}</p>
 <button class="search-open big" type="button">${SEARCH_ICO} 어떤 특수문자를 찾으세요? (예: 하트, 곰돌이, 공백)</button></div>
 <nav class="chips chips-home" aria-label="인기 페이지">${quick}</nav>
+${seasonal()}
 <section class="tools" aria-label="꾸미기 도구">${tools}</section>
 ${adSlot('top')}
 <section class="grp" id="popular" aria-labelledby="pop-h"><h2 id="pop-h">인기 표정 이모티콘 <span class="cnt">누르면 복사</span></h2>${grid(popular)}<a class="more" href="/emoticon">표정 이모티콘 전체 보기 →</a></section>

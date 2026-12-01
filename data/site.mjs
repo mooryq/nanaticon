@@ -396,6 +396,15 @@ export const pages = {
     keywords: ['크리스마스 특수문자', '크리스마스 이모티콘', '메리크리스마스 특수문자', '눈 특수문자', '❄'],
     intro: '🎄 🎅 🎁 ⛄ 크리스마스 이모지, ❄ ❅ ❆ 눈 결정 특수문자, 𝓜𝓮𝓻𝓻𝔂 𝓒𝓱𝓻𝓲𝓼𝓽𝓶𝓪𝓼 문구 꾸미기를 모았어요. 연말 카톡 인사, 인스타 크리스마스 피드에 써보세요.', faq: [],
   }),
+  newyear: M('newyear', {
+    nav: '새해 특수문자', short: '새해', icon: '🎆',
+    title: '새해 특수문자 🎆 2027 새해 인사 문구·새해 이모티콘 복사 | 나나티콘',
+    description: '2027 새해 특수문자 모음. 🎆🎉 새해 이모지, 𝐇𝐚𝐩𝐩𝐲 𝐍𝐞𝐰 𝐘𝐞𝐚𝐫 꾸미기, 새해 복 많이 받으세요 인사 문구, 정미년 🐑 새해 이모티콘, 연말 인사를 클릭 한 번에 복사하세요.',
+    h1: '2027 새해 특수문자 · 새해 인사 🎆', lead: '새해 인사와 연말 인사를 특별하게.',
+    keywords: ['새해 특수문자', '새해 인사', '2027 새해', '새해 이모티콘', '새해 복 많이 받으세요', '해피뉴이어 특수문자', '연말 인사', '정미년'],
+    intro: '2027년 새해 인사에 쓰기 좋은 🎆 🎉 🌅 새해 이모지와 𝐇𝐚𝐩𝐩𝐲 𝐍𝐞𝐰 𝐘𝐞𝐚𝐫 𝟐𝟎𝟐𝟕 꾸민 문구, "새해 복 많이 받으세요" 인사 문구, 꾸벅 인사하는 이모티콘, 연말 송년 인사를 모았어요. 2027년은 붉은 양의 해인 정미년이라 🐑 양 이모지와 함께 쓰면 좋아요.',
+    faq: [['2027년은 무슨 해인가요?', '2027년은 정미년(丁未年)으로, 붉은 양의 해예요. 새해 인사에 🐑 양 이모지를 곁들이면 잘 어울려요.']],
+  }),
   spring: M('spring', {
     nav: '봄 특수문자', short: '봄', icon: '🌸',
     title: '봄 특수문자 · 봄 이모지 모음 🌸 벚꽃 감성 복사 | 나나티콘',
@@ -505,7 +514,13 @@ export const pages = {
 };
 
 // 홈 상단 바로가기 (인기 페이지)
-export const homeQuick = ['font', 'heart', 'nickname', 'cute', 'bear', 'ribbon', 'number', 'birthday', 'divider', 'bio', 'kakao', 'sad'];
+// 시즌 특집 — 홈·대분류 페이지·각 페이지 하단에 강조해서 보여줘요. 시즌이 지나면 바꿔주세요.
+export const featured = {
+  title: '지금 많이 찾는 시즌 특수문자',
+  items: ['christmas', 'newyear', 'birthday'],
+};
+
+export const homeQuick = ['christmas', 'newyear', 'font', 'heart', 'nickname', 'cute', 'bear', 'ribbon', 'number', 'birthday', 'divider', 'bio', 'kakao', 'sad'];
 
 // 예전 주소 → 새 주소 (영구 리다이렉트, 검색 순위 유지)
 export const redirects = {

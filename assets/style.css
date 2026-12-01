@@ -282,3 +282,14 @@ body.composing .totop { display: none; }
 .upd { font-size: .75rem; margin-top: 14px; }
 .ft-t { display: block; text-decoration: none; }
 .ft-copy a { text-decoration: none; }
+
+/* 시즌 특집 */
+.season { margin: 18px 0; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #ffe3ef, #efe7ff); border: 1px solid var(--line-strong); }
+.season h2 { font-size: 1rem; margin: 0 0 10px; }
+.season-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; }
+.season-card { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--surface); text-decoration: none; box-shadow: var(--shadow); transition: transform .12s; }
+.season-card:hover { transform: translateY(-2px); }
+.season-i { grid-row: span 2; font-size: 1.8rem; }
+.season-t { font-weight: 700; }
+.season-s { font-size: .82rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .season { background: linear-gradient(135deg, #3a2636, #2d2740); } }
